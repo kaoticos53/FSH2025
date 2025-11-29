@@ -1,0 +1,30 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace FSH.Modules.Identity.Authorization.Jwt;
+
+public class JwtOptions : IValidatableObject
+{
+    public string Issuer { get; init; } = string.Empty;
+    public string Audience { get; init; } = string.Empty;
+    public string SigningKey { get; init; } = string.Empty;
+    public int AccessTokenMinutes { get; init; } = 60;
+    public int RefreshTokenDays { get; init; } = 7;
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (string.IsNullOrEmpty(SigningKey))
+        {
+            yield return new ValidationResult("No Key defined in JwtOptions config", [nameof(SigningKey)]);
+        }
+
+        if (string.IsNullOrEmpty(Issuer))
+        {
+            yield return new ValidationResult("No Issuer defined in JwtOptions config", [nameof(Issuer)]);
+        }
+
+        if (string.IsNullOrEmpty(Audience))
+        {
+            yield return new ValidationResult("No Audience defined in JwtOptions config", [nameof(Audience)]);
+        }
+    }
+}
