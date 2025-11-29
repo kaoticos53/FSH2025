@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>FSH.Framework.Shared</RootNamespace>
+		<AssemblyName>FSH.Framework.Shared</AssemblyName>
+	</PropertyGroup>
+</Project>
